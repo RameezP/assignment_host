@@ -1,0 +1,62 @@
+from google import genai
+
+client = genai.Client(api_key="YOUR_GEMINI_API_KEY")
+
+def generate_document(project, doc_type):
+    prompt = f"""
+    You are a software documentation assistant.
+
+    Generate a {doc_type} for the following project:
+
+    Project Description: {project}
+
+    Use clear headings, bullet points and professional language.
+    Include relevant details and do not invent unspecified requirements.
+    """
+
+    response = client.models.generate_content(
+        model="gemini-3.8-flash",
+        contents=prompt
+    )
+
+    return response.text
+
+
+print("AI Software Documentation Generator")
+
+project = input("Enter project description: ")
+
+print("\nChoose document type:")
+print("1. SRS")
+print("2. User Stories")
+print("3. Software Documentation")
+
+choice = input("Enter your choice: ")
+
+if choice == "1":
+    doc_type = "Software Requirements Specification (SRS)"
+elif choice == "2":
+    doc_type = "User Stories"
+elif choice == "3":
+    doc_type = "Software Documentation"
+else:
+    doc_type = None
+
+if doc_type and project.strip():
+    print("\nGenerating document...")
+
+    try:
+        result = generate_document(project, doc_type)
+
+        print("\nGenerated Document:\n")
+        print(result)
+
+        with open("generated_document.txt", "w", encoding="utf-8") as file:
+            file.write(result)
+
+        print("\nDocument saved successfully.")
+
+    except Exception as e:
+        print("Error:", e)
+else:
+    print("Invalid choice or empty project description.")

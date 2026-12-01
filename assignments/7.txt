@@ -1,0 +1,63 @@
+
+import random
+
+N = 8
+
+def conflicts(board):
+    count = 0
+
+    for i in range(N):
+        for j in range(i + 1, N):
+            if board[i] == board[j] or abs(board[i] - board[j]) == abs(i - j):
+                count += 1
+
+    return count
+
+
+def hill_climbing():
+    for _ in range(100):
+        board = [random.randint(0, 7) for _ in range(N)]
+
+        while True:
+            current = conflicts(board)
+
+            if current == 0:
+                return board
+
+            best = board[:]
+            best_count = current
+
+            for col in range(N):
+                for row in range(N):
+                    new_board = board[:]
+                    new_board[col] = row
+
+                    new_count = conflicts(new_board)
+
+                    if new_count < best_count:
+                        best = new_board
+                        best_count = new_count
+
+            if best_count == current:
+                break
+
+            board = best
+
+    return None
+
+
+solution = hill_climbing()
+
+if solution:
+    print("Solution Found:")
+    for row in range(N):
+        for col in range(N):
+            if solution[col] == row:
+                print("Q", end=" ")
+            else:
+                print(".", end=" ")
+        print()
+
+    print("Conflicts:", conflicts(solution))
+else:
+    print("Solution not found")

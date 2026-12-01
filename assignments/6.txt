@@ -1,0 +1,36 @@
+import heapq
+
+graph = {
+    'A': [('B', 1), ('C', 4)],
+    'B': [('C', 2), ('D', 5)],
+    'C': [('D', 1)],
+    'D': []
+}
+
+h = {'A': 3, 'B': 2, 'C': 1, 'D': 0}
+
+def greedy(graph, h, start, goal):
+    pq = [(h[start], start, [start])]
+    visited = set()
+
+    while pq:
+        _, node, path = heapq.heappop(pq)
+
+        if node == goal:
+            return path
+
+        if node in visited:
+            continue
+
+        visited.add(node)
+
+        for neighbour, weight in graph[node]:
+            if neighbour not in visited:
+                heapq.heappush(
+                    pq, (h[neighbour], neighbour, path + [neighbour])
+                )
+
+    return None
+
+
+print("Greedy Path:", greedy(graph, h, 'A', 'D'))

@@ -1,0 +1,77 @@
+
+from google import genai
+
+client = genai.Client(api_key="gemini-key")
+
+def generate_code():
+    requirement = input("Enter your requirement: ")
+
+    prompt = f"""
+    Generate Python source code for the following requirement:
+    {requirement}
+
+    Provide clean and understandable code.
+    """
+
+    response = client.models.generate_content(
+        model="gemini-3.8-flash",
+        contents=prompt
+    )
+
+    print("\nGenerated Code:\n")
+    print(response.text)
+
+
+def review_code():
+    print("Enter your Python code (type END to finish):")
+
+    code = ""
+    while True:
+        line = input()
+        if line == "END":
+            break
+        code += line + "\n"
+
+    prompt = f"""
+    Review the following Python code.
+
+    Identify:
+    1. Bugs and errors
+    2. Coding style issues
+    3. Security issues
+    4. Suggestions for improvement
+    5. Corrected code
+
+    Code:
+    {code}
+    """
+
+    response = client.models.generate_content(
+        model="gemini-3.8-flash",
+        contents=prompt
+    )
+
+    print("\nCode Review:\n")
+    print(response.text)
+
+
+while True:
+    print("\nAI CODE ASSISTANT")
+    print("1. Generate Code")
+    print("2. Review Code")
+    print("3. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        generate_code()
+
+    elif choice == "2":
+        review_code()
+
+    elif choice == "3":
+        print("Exiting Application")
+        break
+
+    else:
+        print("Invalid Choice")

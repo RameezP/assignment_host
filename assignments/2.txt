@@ -1,0 +1,30 @@
+def traffic_agent(light, density, emergency):
+    if emergency:
+        return "GREEN"
+    elif light == "RED" and density == "High":
+        return "GREEN"
+    elif light == "GREEN" and density == "Low":
+        return "YELLOW"
+    elif light == "YELLOW":
+        return "RED"
+    else:
+        return light
+
+
+percepts = [
+    ("RED", "High", False),
+    ("GREEN", "Low", False),
+    ("YELLOW", "Low", False),
+    ("RED", "Low", True),
+    ("RED", "Low", False)
+]
+
+for light, density, emergency in percepts:
+    new_light = traffic_agent(light, density, emergency)
+
+    print("Current:", light,
+          "Traffic:", density,
+          "Emergency:", emergency,
+          "Next Signal:", new_light)
+
+print("All traffic situations processed. Agent stops.")
