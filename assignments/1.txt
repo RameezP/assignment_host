@@ -1,0 +1,30 @@
+def vacuum_agent(location, status):
+    if status == "Dirty":
+        return "Suck"
+    elif location == "A":
+        return "Right"
+    else:
+        return "Left"
+
+
+env = {"A": "Dirty", "B": "Dirty"}
+location = "A"
+
+while True:
+    if env["A"] == "Clean" and env["B"] == "Clean":
+        print("Both rooms are clean. Agent stops.")
+        break
+
+    status = env[location]
+    action = vacuum_agent(location, status)
+
+    print("Location:", location, "Status:", status, "Action:", action)
+
+    if action == "Suck":
+        env[location] = "Clean"
+    elif action == "Right":
+        location = "B"
+    else:
+        location = "A"
+
+print("Final Environment:", env)
